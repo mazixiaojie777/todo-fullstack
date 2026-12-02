@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import TitleRunner from "./TitleRunner.jsx";
 
-export default function TodoItem({ todo, onToggle, onDelete, onRename }) {
+export default function TodoItem({ todo, onToggle, onDelete, onRename, onCopy }) {
   const [editing, setEditing] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [draft, setDraft] = useState("");
@@ -126,6 +126,15 @@ export default function TodoItem({ todo, onToggle, onDelete, onRename }) {
               onClick={() => runAction(() => onDelete(todo.id))}
             >
               删除
+            </button>
+            <button
+              className="button button--quiet"
+              type="button"
+              aria-label={`复制任务：${todo.title}`}
+              disabled={saving}
+              onClick={() => runAction(() => onCopy(todo.title))}
+            >
+              复制
             </button>
           </div>
         </>

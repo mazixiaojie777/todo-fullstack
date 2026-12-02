@@ -129,7 +129,7 @@ function TodoForm({ onAdd, ready }) {
   );
 }
 
-function TodoList({ todos, emptyMessage, onToggle, onDelete, onRename }) {
+function TodoList({ todos, emptyMessage, onToggle, onDelete, onRename, onCopy }) {
   if (todos.length === 0) {
     return <p className="empty-state">{emptyMessage}</p>;
   }
@@ -143,6 +143,7 @@ function TodoList({ todos, emptyMessage, onToggle, onDelete, onRename }) {
           onToggle={onToggle}
           onDelete={onDelete}
           onRename={onRename}
+          onCopy={onCopy}
         />
       ))}
     </ul>
@@ -197,6 +198,13 @@ export default function App() {
       hiddenBySearch && "清空搜索",
     ].filter(Boolean);
     setNotice(steps.length ? `已添加任务。${steps.join("并")}可查看。` : "");
+  }
+  async function copyTodo(title) {
+    try {
+      await addTodo(title);
+    } catch (error) {
+      setNotice(`无法复制任务：${error.message}`);
+    }
   }
 
     async function toggleTodo(todo) {
@@ -359,6 +367,7 @@ export default function App() {
               onToggle={toggleTodo}
               onDelete={deleteTodo}
               onRename={renameTodo}
+              onCopy={copyTodo}
             />
           )}
 
