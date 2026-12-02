@@ -1,0 +1,73 @@
+:root {
+  font-family: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--page);
+  --page: #f1f3ee;
+  --surface: #ffffff;
+  --subtle: #f6f8f4;
+  --border: #dce3d8;
+  --text: #202c25;
+  --muted: #5c6a61;
+  --accent: #226347;
+  --accent-hover: #194d38;
+  --accent-text: #ffffff;
+  --accent-soft: #e7f2e8;
+  --accent-ring: #3c8865;
+  --danger: #a12f39;
+  --danger-soft: #fff0f0;
+  --shadow: 0 16px 40px rgb(38 64 46 / 7%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #141a17;
+    --surface: #1d2721;
+    --subtle: #243029;
+    --border: #39483e;
+    --text: #edf3ed;
+    --muted: #aabbb0;
+    --accent: #a2dbb7;
+    --accent-hover: #bce8ca;
+    --accent-text: #17291f;
+    --accent-soft: #284235;
+    --accent-ring: #8fcea9;
+    --danger: #ffb7bc;
+    --danger-soft: #432c30;
+    --shadow: 0 16px 40px rgb(0 0 0 / 17%);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+button, input {
+  font: inherit;
+}
+
+:where(button, input):focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
